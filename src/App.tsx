@@ -12,7 +12,7 @@ import PeoplePage from './features/people/PeoplePage';
 import ReviewerProfilePage from './features/public-profile/ReviewerProfilePage';
 import SeasonPage from './features/reports/SeasonPage';
 import HistoryPage from './features/reports/HistoryPage';
-import PlayerAnalyticsPage from './features/reports/PlayerAnalyticsPage';
+import ScoutingPage from './features/reports/ScoutingPage';
 import AdminPage from './features/admin/AdminPage';
 import AuthGuard from './features/auth/AuthGuard';
 import { AnalyticsProvider } from './services/analytics/provider';
@@ -46,7 +46,8 @@ function App() {
                 <Route path="time" element={<Navigate to="/reports/season" replace />} />
                 <Route path="history" element={<HistoryPage />} />
                 <Route path="demographics" element={<Navigate to="/reports/history" replace />} />
-                <Route path="player-analytics" element={<PlayerAnalyticsPage />} />
+                <Route path="scouting" element={<ScoutingPage />} />
+                <Route path="player-analytics" element={<Navigate to="/reports/scouting" replace />} />
               </Route>
               <Route path="*" element={<Navigate to="/draft" replace />} />
             </Route>

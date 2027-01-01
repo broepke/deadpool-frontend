@@ -57,33 +57,32 @@ export interface History {
   unknown_age_picks: number;
 }
 
-export interface PlayerAnalyticsResponse {
-  message: string;
-  data: Array<{
-    player_id: string;
-    player_name: string;
-    preferred_age_ranges: string[];
-    pick_timing_pattern: string;
-    success_rate: number;
-    score_progression: Array<{
-      score: number;
-      date: string | null;
-      person_name?: string;
-    }>;
-    points: {
-      current: number;
-      total_potential: number;
-      remaining: number;
-    };
-  }>;
-  metadata: {
-    year: number;
-    total_players: number;
-    total_picks: number;
-    total_deaths: number;
-    overall_success_rate: number;
-    updated_at: string;
-  };
+/** A living pick's odds for the rest of the season. Null without a birth date. */
+export interface ScoutedPick {
+  person_id: string;
+  name: string;
+  age: number | null;
+  chance: number | null;
+  points: number | null;
+  expected_points: number | null;
+}
+
+export interface ScoutedPlayer {
+  player_id: string;
+  player_name: string;
+  score: number;
+  /** Score so far plus the expected points from living picks */
+  projected: number;
+  hit_chance: number;
+  average_age: number | null;
+  /** Most valuable first */
+  picks: ScoutedPick[];
+}
+
+export interface Scouting {
+  year: number;
+  /** Highest projection first */
+  players: ScoutedPlayer[];
 }
 
 export const getSeasonReport = async (year: number) => {
@@ -94,9 +93,6 @@ export const getHistory = async () => {
   return apiClient.get<{ message: string; data: History }>('/api/v1/deadpool/reporting/history');
 };
 
-export const getPlayerAnalytics = async (playerId?: string, year?: number) => {
-  return apiClient.get<PlayerAnalyticsResponse>('/api/v1/deadpool/reporting/player-analytics', {
-    player_id: playerId,
-    year: year ? Number(year) : undefined
-  });
+export const getScouting = async () => {
+  return apiClient.get<{ message: string; data: Scouting }>('/api/v1/deadpool/reporting/scouting');
 };

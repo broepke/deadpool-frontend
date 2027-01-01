@@ -3,6 +3,7 @@ import { getHistory } from '../../api/services/reporting';
 import type { AgeBand, History } from '../../api/services/reporting';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { useAnalytics } from '../../services/analytics/provider';
+import { ValueBar } from './ValueBar';
 
 const CARD = 'bg-white dark:bg-gray-800 p-4 rounded-lg shadow';
 const HEADING = 'text-xl font-semibold dark:text-gray-100';
@@ -43,16 +44,7 @@ const AgeReturns = ({ history }: { history: History }) => {
               <tr key={a.label}>
                 <th scope="row" className="whitespace-nowrap py-2 pr-2 text-left font-medium">{a.label}</th>
                 <td className="px-2 py-2">
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="h-4 rounded-r"
-                      style={{
-                        width: `${highest ? (getReturn(a) / highest) * 80 : 0}%`,
-                        backgroundColor: 'var(--chart-1)'
-                      }}
-                    />
-                    {getReturn(a).toFixed(1)}
-                  </div>
+                  <ValueBar share={highest ? getReturn(a) / highest : 0} label={getReturn(a).toFixed(1)} />
                 </td>
                 <td className={NUMBER}>{a.deaths}</td>
                 <td className={NUMBER}>{a.picks}</td>
