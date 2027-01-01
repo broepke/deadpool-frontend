@@ -6,11 +6,12 @@ import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { YearSelect } from '../../components/common/YearSelect';
 import { useAnalytics } from '../../services/analytics/provider';
 import { formatDateForChart, formatDateDetailed } from '../../utils/dateUtils';
+import { getCurrentSeason } from '../../utils/seasonUtils';
 
 const TimeAnalyticsPage = () => {
   const [data, setData] = useState<TimeAnalyticsResponse['data']>([]);
   const [metadata, setMetadata] = useState<TimeAnalyticsResponse['metadata'] | null>(null);
-  const [selectedYear, setSelectedYear] = useState(2026);
+  const [selectedYear, setSelectedYear] = useState(getCurrentSeason);
   const [period, setPeriod] = useState<'daily' | 'weekly' | 'monthly'>('monthly');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

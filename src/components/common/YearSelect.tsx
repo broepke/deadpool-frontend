@@ -1,7 +1,6 @@
 import { useAnalytics } from '../../services/analytics/provider';
 import { AnalyticsEventName } from '../../services/analytics/constants';
-
-const AVAILABLE_YEARS = [2026, 2025, 2024, 2023];
+import { getAvailableSeasons, getCurrentSeason } from '../../utils/seasonUtils';
 
 interface YearSelectProps {
   selectedYear: number;
@@ -47,9 +46,9 @@ export const YearSelect = ({
       aria-label="Select year"
     >
       {includeAllYears && (
-        <option value={new Date().getFullYear()}>All Years</option>
+        <option value={getCurrentSeason()}>All Years</option>
       )}
-      {AVAILABLE_YEARS.map((year) => (
+      {getAvailableSeasons().map((year) => (
         <option key={year} value={year}>
           {year}
         </option>

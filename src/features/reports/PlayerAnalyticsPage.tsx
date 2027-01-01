@@ -6,13 +6,14 @@ import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { YearSelect } from '../../components/common/YearSelect';
 import { useAnalytics } from '../../services/analytics/provider';
 import { formatDateForChart, formatDateDetailed, formatTimestampUTC } from '../../utils/dateUtils';
+import { getCurrentSeason } from '../../utils/seasonUtils';
 
 const PlayerAnalyticsPage = () => {
   const [data, setData] = useState<PlayerAnalyticsResponse['data']>([]);
   const [allPlayers, setAllPlayers] = useState<Array<{ player_id: string; player_name: string }>>([]);
   const [metadata, setMetadata] = useState<PlayerAnalyticsResponse['metadata'] | null>(null);
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>('');
-  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+  const [selectedYear, setSelectedYear] = useState(getCurrentSeason);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 

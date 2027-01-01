@@ -3,13 +3,12 @@ import { leaderboardApi } from '../../api';
 import { LeaderboardEntry } from '../../api/types';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { useAnalytics } from '../../services/analytics/provider';
-
-const AVAILABLE_YEARS = [2026, 2025, 2024, 2023];
+import { getAvailableSeasons, getCurrentSeason } from '../../utils/seasonUtils';
 
 export default function LeaderboardPage() {
   const analytics = useAnalytics();
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
-  const [selectedYear, setSelectedYear] = useState(2026);
+  const [selectedYear, setSelectedYear] = useState(getCurrentSeason);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -73,7 +72,7 @@ export default function LeaderboardPage() {
             className="block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 ring-1 ring-inset ring-gray-300 dark:ring-gray-700 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6"
             aria-label="Select year"
           >
-            {AVAILABLE_YEARS.map((year) => (
+            {getAvailableSeasons().map((year) => (
               <option key={year} value={year}>
                 {year}
               </option>

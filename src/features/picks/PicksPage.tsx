@@ -4,14 +4,14 @@ import { PickDetail, Player, PaginationMeta } from '../../api/types';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { useAnalytics } from '../../services/analytics/provider';
 import { formatDateUTC } from '../../utils/dateUtils';
+import { getAvailableSeasons, getCurrentSeason } from '../../utils/seasonUtils';
 
-const AVAILABLE_YEARS = [2026, 2025, 2024, 2023];
 const PAGE_SIZE = 10;
 
 export default function PicksPage() {
   const analytics = useAnalytics();
   const [picks, setPicks] = useState<PickDetail[]>([]);
-  const [selectedYear, setSelectedYear] = useState(2026);
+  const [selectedYear, setSelectedYear] = useState(getCurrentSeason);
   const [selectedPlayer, setSelectedPlayer] = useState<string | null>(null);
   const [players, setPlayers] = useState<Player[]>([]);
   const [picksLoading, setPicksLoading] = useState(true);
@@ -25,7 +25,7 @@ export default function PicksPage() {
       filter_type: 'year',
       value: year,
       previous_value: selectedYear,
-      total_years_available: AVAILABLE_YEARS.length
+      total_years_available: getAvailableSeasons().length
     });
     setCurrentPage(1); // Reset to first page when year changes
     setSelectedYear(year);
@@ -204,7 +204,7 @@ export default function PicksPage() {
               onChange={(e) => handleYearChange(Number(e.target.value))}
               className="block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 ring-1 ring-inset ring-gray-300 dark:ring-gray-700 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6"
             >
-              {AVAILABLE_YEARS.map((year) => (
+              {getAvailableSeasons().map((year) => (
                 <option key={year} value={year}>
                   {year}
                 </option>
