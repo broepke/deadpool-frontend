@@ -7,7 +7,7 @@ export const picksApi = {
   /**
    * Get picks by person ID with optional filtering and pagination
    * @param personId The ID of the person to get picks for
-   * @param params Optional parameters including year (defaults to current year),
+   * @param params Optional parameters including year (defaults to every season),
    * limit, page (default=1), and page_size (default=10)
    */
   getPicksByPerson: async (personId: string, params?: Omit<PaginationParams, 'player_id'>): Promise<ApiResponse<PickDetail[]>> => {

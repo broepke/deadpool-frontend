@@ -66,7 +66,7 @@ export default function PeoplePage() {
     }));
 
     try {
-      const response = await picksApi.getPicksByPerson(personId);
+      const response = await picksApi.getPicksByPerson(personId, { page_size: 100 });
       
       analytics.trackEvent('PERSON_PICKS_LOAD_SUCCESS', {
         person_id: personId,
@@ -387,9 +387,9 @@ export default function PeoplePage() {
                                     <h4 className="text-sm font-medium text-gray-900 dark:text-gray-100">Picks for {person.name}</h4>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                       {personPicks[person.id]?.picks?.map((pick) => (
-                                        <div key={pick.player_id} className="bg-white dark:bg-gray-800 p-3 rounded-md shadow-sm border border-gray-200 dark:border-gray-700">
+                                        <div key={`${pick.player_id}-${pick.year}`} className="bg-white dark:bg-gray-800 p-3 rounded-md shadow-sm border border-gray-200 dark:border-gray-700">
                                           <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                            Picked by {pick.player_name}
+                                            Picked by {pick.player_name} ({pick.year})
                                           </div>
                                           <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                             Draft Order: {pick.draft_order}
