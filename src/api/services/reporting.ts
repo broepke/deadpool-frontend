@@ -28,24 +28,33 @@ export interface SeasonReport {
   updated_at: string;
 }
 
-export interface DemographicsResponse {
-  message: string;
-  data: Array<{
-    range: string;
-    pick_count: number;
-    death_count: number;
-    success_rate: number;
-    average_score: number;
-  }>;
-  metadata: {
-    total_picks: number;
-    total_deaths: number;
-    overall_success_rate: number;
-    most_popular_range: string;
-    most_successful_range: string;
-    year: number;
-    updated_at: string;
-  };
+export interface PlayerHistory {
+  player_id: string;
+  player_name: string;
+  points: number;
+  hits: number;
+  /** Wins and average leave out the season being played */
+  wins: number;
+  average: number | null;
+  seasons: Array<{ year: number; score: number; rank: number }>;
+}
+
+/** Results from finished seasons for picks of one age */
+export interface AgeBand {
+  label: string;
+  picks: number;
+  deaths: number;
+  points: number;
+  /** Picks in the season being played */
+  current_picks: number;
+}
+
+export interface History {
+  years: number[];
+  current_year: number;
+  players: PlayerHistory[];
+  ages: AgeBand[];
+  unknown_age_picks: number;
 }
 
 export interface PlayerAnalyticsResponse {
@@ -81,10 +90,8 @@ export const getSeasonReport = async (year: number) => {
   return apiClient.get<{ message: string; data: SeasonReport }>('/api/v1/deadpool/reporting/season', { year });
 };
 
-export const getDemographics = async (year?: number) => {
-  return apiClient.get<DemographicsResponse>('/api/v1/deadpool/reporting/trends/demographics', {
-    year: year ? Number(year) : undefined
-  });
+export const getHistory = async () => {
+  return apiClient.get<{ message: string; data: History }>('/api/v1/deadpool/reporting/history');
 };
 
 export const getPlayerAnalytics = async (playerId?: string, year?: number) => {

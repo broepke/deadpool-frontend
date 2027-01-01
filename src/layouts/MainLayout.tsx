@@ -40,7 +40,7 @@ const playerNavigation: NavigationItem[] = [
     type: 'menu',
     items: [
       { name: 'Season', href: '/reports/season' },
-      { name: 'Demographics', href: '/reports/demographics' },
+      { name: 'History', href: '/reports/history' },
       { name: 'Player Analytics', href: '/reports/player-analytics' }
     ]
   },

@@ -66,7 +66,7 @@ export default function ProfilePage() {
     try {
       setIsLoading(true);
       setError(null);
-      const response = await playersApi.getById(auth.user!.profile.sub);
+      const response = await playersApi.getById(auth.user!.id_token, auth.user!.profile.sub);
       profileData = response.data;
       
       // Split the name into first and last name for the form
@@ -126,7 +126,7 @@ export default function ProfilePage() {
         sms_notifications_enabled: formData.sms_notifications_enabled
       };
 
-      await playersApi.update(auth.user.profile.sub, updateData);
+      await playersApi.update(auth.user.id_token, auth.user.profile.sub, updateData);
       await fetchPlayerData(); // Refetch player data after successful update
       setIsEditing(false);
       analytics.trackEvent('PROFILE_UPDATE', {
@@ -210,7 +210,7 @@ export default function ProfilePage() {
       setIsVerifying(true);
       setVerificationError(null);
       
-      const response = await playersApi.requestPhoneVerification(auth.user.profile.sub, {
+      const response = await playersApi.requestPhoneVerification(auth.user.id_token, auth.user.profile.sub, {
         phone_number: formData.phone_number
       });
 const expiryDate = new Date(response.data.expires_at);
@@ -247,7 +247,7 @@ setFormData(prev => ({
       setIsVerifying(true);
       setVerificationError(null);
 
-      const response = await playersApi.verifyPhoneCode(auth.user.profile.sub, {
+      const response = await playersApi.verifyPhoneCode(auth.user.id_token, auth.user.profile.sub, {
         code: verificationCode
       });
 

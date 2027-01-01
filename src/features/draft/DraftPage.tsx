@@ -111,7 +111,7 @@ export default function DraftPage() {
     try {
       const pick = { name: sanitizedName, player_id: currentDrafter.id };
       if (isOwnTurn) {
-        await draftApi.draftPerson(pick);
+        await draftApi.draftPerson(idToken, pick);
       } else {
         await adminApi.draftForPlayer(idToken, pick);
       }

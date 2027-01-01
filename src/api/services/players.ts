@@ -1,3 +1,4 @@
+import { authorize } from '../auth';
 import { apiClient } from '../client';
 import {
   ApiResponse,
@@ -18,14 +19,14 @@ export const playersApi = {
     return apiClient.get<ApiResponse<Player[]>>(BASE_PATH, { year });
   },
 
-  // Get a single player by ID
-  getById: async (playerId: string, year?: number): Promise<ApiResponse<Player>> => {
-    return apiClient.get<ApiResponse<Player>>(`${BASE_PATH}/${playerId}`, { year });
+  // Get the signed-in player, including their phone number
+  getById: async (idToken: string | undefined, playerId: string, year?: number): Promise<ApiResponse<Player>> => {
+    return apiClient.get<ApiResponse<Player>>(`${BASE_PATH}/${playerId}`, { year }, authorize(idToken));
   },
 
   // Update player profile
-  update: async (playerId: string, data: PlayerUpdate): Promise<ApiResponse<void>> => {
-    return apiClient.put<ApiResponse<void>>(`${BASE_PATH}/${playerId}/profile`, data);
+  update: async (idToken: string | undefined, playerId: string, data: PlayerUpdate): Promise<ApiResponse<void>> => {
+    return apiClient.put<ApiResponse<void>>(`${BASE_PATH}/${playerId}/profile`, data, undefined, authorize(idToken));
   },
 
   // Get player's picks with their details
@@ -33,33 +34,21 @@ export const playersApi = {
     return apiClient.get<ApiResponse<PickDetail[]>>(`/api/v1/deadpool/player-picks/${playerId}`, { year });
   },
 
-  // Update player's pick
-  updatePlayerPick: async (playerId: string, data: { person_id: string; year: number }): Promise<ApiResponse<Player>> => {
-    return apiClient.put<ApiResponse<Player>>(`/api/v1/deadpool/player-picks/${playerId}`, data);
-  },
-
-  // Update player's draft order
-  updateDraftOrder: async (playerId: string, year: number, draftOrder: number): Promise<ApiResponse<Player[]>> => {
-    return apiClient.put<ApiResponse<Player[]>>(
-      `/api/v1/deadpool/draft-order/${playerId}`,
-      null,
-      { year, draft_order: draftOrder }
-    );
-  },
-
   // Request phone verification code
-  requestPhoneVerification: async (playerId: string, data: PhoneVerificationRequest): Promise<ApiResponse<PhoneVerificationResponse>> => {
+  requestPhoneVerification: async (idToken: string | undefined, playerId: string, data: PhoneVerificationRequest): Promise<ApiResponse<PhoneVerificationResponse>> => {
     return apiClient.post<ApiResponse<PhoneVerificationResponse>>(
       `${BASE_PATH}/${playerId}/phone/request-verification`,
-      data
+      data,
+      authorize(idToken)
     );
   },
 
   // Verify phone number with code
-  verifyPhoneCode: async (playerId: string, data: PhoneCodeVerificationRequest): Promise<ApiResponse<PhoneCodeVerificationResponse>> => {
+  verifyPhoneCode: async (idToken: string | undefined, playerId: string, data: PhoneCodeVerificationRequest): Promise<ApiResponse<PhoneCodeVerificationResponse>> => {
     return apiClient.post<ApiResponse<PhoneCodeVerificationResponse>>(
       `${BASE_PATH}/${playerId}/phone/verify`,
-      data
+      data,
+      authorize(idToken)
     );
   },
 

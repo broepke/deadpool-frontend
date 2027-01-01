@@ -1,3 +1,4 @@
+import { authorize } from '../auth';
 import { apiClient } from '../client';
 import type { ApiResponse, DraftRequest } from '../types';
 
@@ -22,10 +23,6 @@ export interface DeathsOverview {
   living: LivingPick[];
   recorded: RecordedDeath[];
 }
-
-// API Gateway checks the signed-in user's token on every one of these. Its
-// Cognito authorizer takes the bare token.
-const authorize = (idToken: string) => ({ Authorization: idToken });
 
 export const adminApi = {
   isAdmin: async (idToken: string): Promise<boolean> => {

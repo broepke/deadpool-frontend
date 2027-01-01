@@ -208,8 +208,8 @@ class ApiClient {
   }
 
   // Generic PUT request with optional query parameters
-  async put<T>(url: string, data?: object | null, params?: object): Promise<T> {
-    const response = await this.client.put(url, data, { params });
+  async put<T>(url: string, data?: object | null, params?: object, headers?: Record<string, string>): Promise<T> {
+    const response = await this.client.put(url, data, { params, headers });
     return response.data;
   }
 
