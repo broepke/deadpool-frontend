@@ -13,6 +13,7 @@ import ReviewerProfilePage from './features/public-profile/ReviewerProfilePage';
 import SeasonPage from './features/reports/SeasonPage';
 import DemographicsPage from './features/reports/DemographicsPage';
 import PlayerAnalyticsPage from './features/reports/PlayerAnalyticsPage';
+import AdminPage from './features/admin/AdminPage';
 import AuthGuard from './features/auth/AuthGuard';
 import { AnalyticsProvider } from './services/analytics/provider';
 
@@ -37,6 +38,7 @@ function App() {
               <Route path="draft" element={<DraftPage />} />
               <Route path="profile" element={<ProfilePage />} />
               <Route path="people" element={<PeoplePage />} />
+              <Route path="admin" element={<AdminPage />} />
               <Route path="reports">
                 <Route path="season" element={<SeasonPage />} />
                 {/* Replaced by the season report */}

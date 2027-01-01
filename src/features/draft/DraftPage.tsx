@@ -1,19 +1,24 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from "react-oidc-context";
+import { adminApi } from '../../api/services/admin';
 import { draftApi } from '../../api/services/draft';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { isValidCelebrityName, sanitizeCelebrityName } from '../../utils/validation';
 import { useAnalytics } from '../../services/analytics/provider';
+import { useAdmin } from '../admin/useAdmin';
 
 export default function DraftPage() {
   const auth = useAuth();
   const analytics = useAnalytics();
+  const { isAdmin, idToken } = useAdmin();
   const [currentPick, setCurrentPick] = useState('');
   const [currentDrafter, setCurrentDrafter] = useState<{ id: string; name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+
+  const isOwnTurn = auth.user?.profile.sub === currentDrafter?.id;
 
   const fetchNextDrafter = async () => {
     try {
@@ -104,10 +109,12 @@ export default function DraftPage() {
     
     setIsSubmitting(true);
     try {
-      await draftApi.draftPerson({
-        name: sanitizedName,
-        player_id: currentDrafter.id
-      });
+      const pick = { name: sanitizedName, player_id: currentDrafter.id };
+      if (isOwnTurn) {
+        await draftApi.draftPerson(pick);
+      } else {
+        await adminApi.draftForPlayer(idToken, pick);
+      }
       
       // Track successful pick
       analytics.trackEvent('DRAFT_PICK_SUBMIT', {
@@ -117,6 +124,7 @@ export default function DraftPage() {
       });
       
       setCurrentPick('');
+      setError(null);
       setValidationError(null);
       // Fetch the next drafter after successful submission
       await fetchNextDrafter();
@@ -202,10 +210,12 @@ export default function DraftPage() {
         {currentDrafter && (
           <div className="card bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
             <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">Make Your Pick</h2>
-            {auth.user?.profile.sub === currentDrafter.id ? (
+            {isOwnTurn || isAdmin ? (
               <>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                  It's your turn to draft a celebrity.
+                  {isOwnTurn
+                    ? "It's your turn to draft a celebrity."
+                    : `As an admin, you can draft for ${currentDrafter.name}.`}
                 </p>
                 <div className="mt-4">
                   <div>
@@ -249,7 +259,7 @@ export default function DraftPage() {
                           Submitting...
                         </>
                       ) : (
-                        `Draft ${currentPick.trim() || 'Celebrity'}`
+                        `Draft ${currentPick.trim() || 'Celebrity'}${isOwnTurn ? '' : ` for ${currentDrafter.name}`}`
                       )}
                     </button>
                   </div>

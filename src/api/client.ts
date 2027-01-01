@@ -149,7 +149,7 @@ class ApiClient {
   }
 
   // Generic GET request
-  async get<T>(url: string, params?: object): Promise<T> {
+  async get<T>(url: string, params?: object, headers?: Record<string, string>): Promise<T> {
     try {
       // Log the raw params for debugging
       console.log('Raw params:', params);
@@ -176,7 +176,8 @@ class ApiClient {
       
       // Make the request with the processed parameters
       const response = await this.client.get<T>(url, {
-        params: processedParams
+        params: processedParams,
+        headers
       });
       
       // Safely log the page value if it exists
@@ -201,8 +202,8 @@ class ApiClient {
   }
 
   // Generic POST request
-  async post<T>(url: string, data: object): Promise<T> {
-    const response = await this.client.post(url, data);
+  async post<T>(url: string, data: object, headers?: Record<string, string>): Promise<T> {
+    const response = await this.client.post(url, data, { headers });
     return response.data;
   }
 
@@ -213,8 +214,8 @@ class ApiClient {
   }
 
   // Generic DELETE request
-  async delete<T>(url: string): Promise<T> {
-    const response = await this.client.delete(url);
+  async delete<T>(url: string, headers?: Record<string, string>): Promise<T> {
+    const response = await this.client.delete(url, { headers });
     return response.data;
   }
 }

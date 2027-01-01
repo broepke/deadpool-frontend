@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Disclosure, Menu, Transition } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { useAuth } from 'react-oidc-context';
+import { useAdmin } from '../features/admin/useAdmin';
 import { useAnalytics } from '../services/analytics/provider';
 
 interface NavItem {
@@ -21,7 +22,7 @@ interface NavMenu extends NavItem {
 
 type NavigationItem = NavLink | NavMenu;
 
-const navigation: NavigationItem[] = [
+const playerNavigation: NavigationItem[] = [
   { name: 'Draft', href: '/draft' },
   { name: 'Leaderboard', href: '/leaderboard' },
   {
@@ -49,6 +50,10 @@ export default function MainLayout() {
   const auth = useAuth();
   const analytics = useAnalytics();
   const location = useLocation();
+  const { isAdmin } = useAdmin();
+  const navigation = isAdmin
+    ? [...playerNavigation, { name: 'Admin', href: '/admin' }]
+    : playerNavigation;
 
   // Track page views
   useEffect(() => {
