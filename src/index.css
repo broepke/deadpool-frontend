@@ -3,6 +3,27 @@
 @tailwind utilities;
 
 @layer base {
+  /* Chart colors, checked for color-blind separation in both themes */
+  :root {
+    --chart-surface: #ffffff;
+    --chart-text: #4b5563;
+    --chart-grid: #e5e7eb;
+    --chart-muted: #c3c8d0;
+    --chart-1: #257de0;
+    --chart-2: #f47230;
+    --chart-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --chart-surface: #1f2937;
+      --chart-text: #9ca3af;
+      --chart-grid: #374151;
+      --chart-muted: #5b6573;
+      --chart-1: #338ced;
+      --chart-2: #e76624;
+      --chart-3: #00a888;
+    }
+  }
   body {
     @apply bg-gray-50 text-gray-900;
   }

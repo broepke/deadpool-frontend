@@ -1,45 +1,31 @@
 import { apiClient } from '../client';
 
-export interface OverviewResponse {
-  message: string;
-  data: {
-    total_players: number;
-    total_picks: number;
-    total_deceased: number;
-    average_pick_age: number;
-    most_popular_age_range: string;
-    most_successful_age_range: string;
-    pick_success_rate: number;
-    age_distribution: {
-      [age_range: string]: {
-        count: number;
-        deceased: number;
-      };
-    };
-    updated_at: string;
-    year: number;
-  };
+export interface SeasonDeath {
+  date: string;
+  person_id: string;
+  person_name: string;
+  age: number | null;
+  points: number;
+  player_id: string;
+  player_name: string;
+  /** The player's score and rank once this death counted */
+  total: number;
+  rank: number;
+  previous_rank: number;
 }
 
-export interface TimeAnalyticsResponse {
-  message: string;
-  data: Array<{
-    period: string;
-    pick_count: number;
-    death_count: number;
-    success_rate: number;
-    average_age: number;
-    timestamp: string;
+export interface SeasonReport {
+  year: number;
+  standings: Array<{
+    player_id: string;
+    player_name: string;
+    score: number;
+    hits: number;
+    rank: number;
   }>;
-  metadata: {
-    total_periods: number;
-    total_picks: number;
-    total_deaths: number;
-    overall_success_rate: number;
-    average_picks_per_period: number;
-    period_type: string;
-    year: number;
-  };
+  /** Oldest first */
+  deaths: SeasonDeath[];
+  updated_at: string;
 }
 
 export interface DemographicsResponse {
@@ -91,17 +77,8 @@ export interface PlayerAnalyticsResponse {
   };
 }
 
-export const getOverview = async (year?: number) => {
-  return apiClient.get<OverviewResponse>('/api/v1/deadpool/reporting/overview', {
-    year: year ? Number(year) : undefined
-  });
-};
-
-export const getTimeAnalytics = async (year?: number, period: 'daily' | 'weekly' | 'monthly' = 'monthly') => {
-  return apiClient.get<TimeAnalyticsResponse>('/api/v1/deadpool/reporting/trends/time', {
-    year: year ? Number(year) : undefined,
-    period
-  });
+export const getSeasonReport = async (year: number) => {
+  return apiClient.get<{ message: string; data: SeasonReport }>('/api/v1/deadpool/reporting/season', { year });
 };
 
 export const getDemographics = async (year?: number) => {

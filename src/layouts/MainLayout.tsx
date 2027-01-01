@@ -38,8 +38,7 @@ const navigation: NavigationItem[] = [
     name: 'Reports',
     type: 'menu',
     items: [
-      { name: 'Overview', href: '/reports/overview' },
-      { name: 'Time Analytics', href: '/reports/time' },
+      { name: 'Season', href: '/reports/season' },
       { name: 'Demographics', href: '/reports/demographics' },
       { name: 'Player Analytics', href: '/reports/player-analytics' }
     ]

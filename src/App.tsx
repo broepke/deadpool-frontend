@@ -10,8 +10,7 @@ import DraftPage from './features/draft/DraftPage';
 import ProfilePage from './features/profile/ProfilePage';
 import PeoplePage from './features/people/PeoplePage';
 import ReviewerProfilePage from './features/public-profile/ReviewerProfilePage';
-import OverviewPage from './features/reports/OverviewPage';
-import TimeAnalyticsPage from './features/reports/TimeAnalyticsPage';
+import SeasonPage from './features/reports/SeasonPage';
 import DemographicsPage from './features/reports/DemographicsPage';
 import PlayerAnalyticsPage from './features/reports/PlayerAnalyticsPage';
 import AuthGuard from './features/auth/AuthGuard';
@@ -39,8 +38,10 @@ function App() {
               <Route path="profile" element={<ProfilePage />} />
               <Route path="people" element={<PeoplePage />} />
               <Route path="reports">
-                <Route path="overview" element={<OverviewPage />} />
-                <Route path="time" element={<TimeAnalyticsPage />} />
+                <Route path="season" element={<SeasonPage />} />
+                {/* Replaced by the season report */}
+                <Route path="overview" element={<Navigate to="/reports/season" replace />} />
+                <Route path="time" element={<Navigate to="/reports/season" replace />} />
                 <Route path="demographics" element={<DemographicsPage />} />
                 <Route path="player-analytics" element={<PlayerAnalyticsPage />} />
               </Route>
